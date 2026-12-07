@@ -1,5 +1,6 @@
 package ma.enset.model;
 
+import ma.enset.aspects.SecuredBy;
 import ma.enset.model.observer.ExpeditionObserver;
 import ma.enset.model.troncon.Troncon;
 
@@ -33,10 +34,12 @@ public class Expedition {
         etat.supprimerDernierTroncon(this);
     }
 
+    @SecuredBy(roles = {"AGENT"})
     public void expedier() {
         etat.expedier(this);
     }
 
+    @SecuredBy(roles = {"AGENT"})
     public void confirmerLivraison() {
         etat.confirmerLivraison(this);
     }
