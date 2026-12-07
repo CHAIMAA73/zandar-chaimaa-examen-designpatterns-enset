@@ -1,5 +1,6 @@
 package ma.enset.model;
 
+import ma.enset.model.observer.ExpeditionObserver;
 import ma.enset.model.troncon.Troncon;
 
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ public class Expedition {
     private final List<Troncon> itineraire = new ArrayList<>();
     // Pattern State : une expédition commence toujours en Préparation
     private EtatExpedition etat = new EtatPreparation();
+    // Pattern Observer : composants abonnés aux changements d'état
+    private final List<ExpeditionObserver> observateurs = new ArrayList<>();
 
     public Expedition(String reference, Colis colis) {
         if (colis == null) {
@@ -87,10 +90,28 @@ public class Expedition {
         return total;
     }
 
+    // ===== Observer : abonnement et notification =====
+    public void abonner(ExpeditionObserver observateur) {
+        observateurs.add(observateur);
+    }
+
+    public void desabonner(ExpeditionObserver observateur) {
+        observateurs.remove(observateur);
+    }
+
+    private void notifierObservateurs(String ancienEtat, String nouvelEtat) {
+        for (ExpeditionObserver observateur : observateurs) {
+            observateur.changementEtat(this, ancienEtat, nouvelEtat);
+        }
+    }
+
     // ===== État =====
-    // Appelée uniquement par les états
+    // Appelée uniquement par les états, après une transition autorisée
     void changerEtat(EtatExpedition nouvelEtat) {
+        String ancienEtat = this.etat.getNom();
         this.etat = nouvelEtat;
+        // Notification uniquement après un changement d'état réussi
+        notifierObservateurs(ancienEtat, nouvelEtat.getNom());
     }
 
     public EtatExpedition getEtat() {
