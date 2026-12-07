@@ -1,0 +1,288 @@
+/* ===== Thème général ===== */
+.root {
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 13px;
+    -fx-background-color: #eef2f7;
+}
+
+/* ===== En-tête ===== */
+.entete {
+    -fx-background-color: linear-gradient(to right, #1f3c88, #2a5bd7);
+    -fx-padding: 14 22 14 22;
+}
+.entete-titre {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.entete-sous-titre {
+    -fx-text-fill: #c9d6ff;
+    -fx-font-size: 12px;
+}
+.entete .text-field, .entete .password-field {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #c9d6ff;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+    -fx-border-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+.badge-utilisateur {
+    -fx-background-radius: 20;
+    -fx-padding: 5 12 5 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.badge-deconnecte {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: #ffd6d6;
+}
+.badge-agent {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+}
+.badge-client {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: white;
+}
+
+/* ===== Cartes ===== */
+.carte {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(31, 60, 136, 0.12), 16, 0, 0, 4);
+}
+.carte-titre {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3c88;
+}
+.carte-numero {
+    -fx-background-color: #2a5bd7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-min-width: 26;
+    -fx-min-height: 26;
+    -fx-alignment: center;
+}
+.libelle {
+    -fx-text-fill: #5b6475;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.separateur {
+    -fx-background-color: #e6eaf2;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ===== Champs de saisie ===== */
+.carte .text-field, .carte .combo-box {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 8;
+    -fx-border-color: #d5dcea;
+    -fx-border-radius: 8;
+    -fx-padding: 5 8 5 8;
+}
+.carte .text-field:focused, .carte .combo-box:focused {
+    -fx-border-color: #2a5bd7;
+    -fx-background-color: white;
+}
+.check-box {
+    -fx-text-fill: #2d3546;
+}
+.check-box .box {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #b8c2d6;
+    -fx-background-color: white;
+}
+.check-box:selected .box {
+    -fx-background-color: #2a5bd7;
+    -fx-border-color: #2a5bd7;
+}
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ===== Boutons ===== */
+.bouton {
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+.bouton:hover {
+    -fx-opacity: 0.88;
+}
+.bouton:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+.bouton-primaire { -fx-background-color: #2a5bd7; }
+.bouton-succes   { -fx-background-color: #27ae60; }
+.bouton-alerte   { -fx-background-color: #f39c12; }
+.bouton-danger   { -fx-background-color: #e74c3c; }
+.bouton-clair {
+    -fx-background-color: white;
+    -fx-text-fill: #1f3c88;
+}
+.bouton-contour {
+    -fx-background-color: transparent;
+    -fx-border-color: #2a5bd7;
+    -fx-border-radius: 8;
+    -fx-text-fill: #2a5bd7;
+}
+.bouton-contour-blanc {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 255, 255, 0.7);
+    -fx-border-radius: 8;
+    -fx-text-fill: white;
+}
+
+/* ===== Cycle de vie (State) ===== */
+.etape {
+    -fx-background-color: #eef2f7;
+    -fx-text-fill: #8a93a6;
+    -fx-background-radius: 20;
+    -fx-padding: 7 16 7 16;
+    -fx-font-weight: bold;
+}
+.etape-faite {
+    -fx-background-color: #d4f5e2;
+    -fx-text-fill: #1e8449;
+}
+.etape-active-preparation {
+    -fx-background-color: #2a5bd7;
+    -fx-text-fill: white;
+}
+.etape-active-transit {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: white;
+}
+.etape-active-livree {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+}
+.fleche-etape {
+    -fx-text-fill: #b8c2d6;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ===== Indicateurs ===== */
+.indicateur {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+}
+.indicateur-cout {
+    -fx-background-color: linear-gradient(to right, #1f3c88, #2a5bd7);
+}
+.indicateur-valeur {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3c88;
+}
+.indicateur-libelle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8a93a6;
+}
+.indicateur-cout .indicateur-valeur {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+}
+.indicateur-cout .indicateur-libelle {
+    -fx-text-fill: #c9d6ff;
+}
+
+/* ===== Itinéraire ===== */
+.liste-itineraire {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.liste-itineraire .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 2 4 2;
+}
+.troncon {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent transparent transparent #2a5bd7;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14 10 12;
+}
+.troncon-numero {
+    -fx-background-color: #dfe7fb;
+    -fx-text-fill: #1f3c88;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-alignment: center;
+}
+.troncon-trajet {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a44;
+    -fx-font-size: 13px;
+}
+.troncon-details {
+    -fx-text-fill: #7a8499;
+    -fx-font-size: 11px;
+}
+.troncon-prix {
+    -fx-font-weight: bold;
+    -fx-text-fill: #27ae60;
+    -fx-font-size: 14px;
+}
+.vide {
+    -fx-text-fill: #9aa3b5;
+    -fx-font-style: italic;
+}
+
+/* ===== Notifications (Observer) ===== */
+.notifications-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+.notification {
+    -fx-background-color: #f6f8fc;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+.notification-titre {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a44;
+}
+.notification-heure {
+    -fx-text-fill: #9aa3b5;
+    -fx-font-size: 11px;
+}
+.notification-texte {
+    -fx-text-fill: #4a5367;
+    -fx-font-size: 12px;
+}
+.notification-transit { -fx-border-color: transparent transparent transparent #f39c12; -fx-border-width: 0 0 0 4; -fx-border-radius: 10; }
+.notification-livree  { -fx-border-color: transparent transparent transparent #27ae60; -fx-border-width: 0 0 0 4; -fx-border-radius: 10; }
+
+/* ===== Barre de statut ===== */
+.barre-statut {
+    -fx-background-color: white;
+    -fx-padding: 10 22 10 22;
+    -fx-border-color: #e6eaf2 transparent transparent transparent;
+}
+.message-ok {
+    -fx-text-fill: #1e8449;
+    -fx-font-weight: bold;
+}
+.message-erreur {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}
